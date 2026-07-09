@@ -1,0 +1,77 @@
+---
+title: "Kent KNB How-to: Badges, Validation, and Page Guide"
+sidebarTitle: "How to Use"
+description: "Learn applicability badges, KNB-VAL validation blocks, source traceability, page anatomy, and the monitoring note before using any Kent KNB page."
+---
+
+Three small conventions make this site trustworthy in the field. Learn them once and every page will make sense immediately — including the ones that intentionally leave a number blank.
+
+## 1. Applicability badges
+
+Every page opens with an **Applies to:** badge using only these four labels:
+
+<CardGroup cols={2}>
+  <Card title="Common" icon="circle-check">
+    Applies to all Kent New Energy hybrid products on this site. Principles, safety rules, and site guidance that never change between platforms.
+  </Card>
+  <Card title="Kent M1 Hybrid Inverter" icon="bolt">
+    Parameters, terminal positions, menus, and commissioning sequences specific to the Kent M1 platform only.
+  </Card>
+  <Card title="Kent G3 Hybrid Inverter" icon="bolt">
+    Parameters, terminal positions, menus, and commissioning sequences specific to the Kent G3 platform only.
+  </Card>
+  <Card title="Kent Lithium Battery" icon="battery-full">
+    Battery wiring, BMS comms, SOC behaviour, and safety rules specific to the Kent F1 battery pack family.
+  </Card>
+</CardGroup>
+
+If your product's badge does not appear on a page, **the page's numbers are not for your unit**. Platforms are never mixed on a single instruction path.
+
+## 2. Validation blocks (KNB-VAL)
+
+Where a value is still being confirmed by Kent, you will see a block like the one below instead of a number. Read it as: *here is the safe interim rule; the confirmed figure will replace this block when it is ready.*
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-02]
+Backup surge capacity for Kent M1 is under confirmation.
+Until published here, size backup loads to rated power only (3300 / 5500 / 6600 VA) and do not promise motor-start headroom.
+</Warning>
+
+The `KNB-VAL` ID tracks the item internally. Quote it if you raise the question with Kent. You will never find a blank or a "TBD" on these pages — every pending item has a safe interim rule and a tracking ID.
+
+## 3. Every number is traceable
+
+Every setting, torque value, voltage threshold, and menu path on a platform page is extracted from that platform's official manual and carries an invisible source citation embedded in the page. If you ever find a conflict between this site and a printed label on the unit, **stop and report it to Kent service** — do not guess, do not average the two values.
+
+<Info>
+Source citations are invisible to readers on purpose — they are there for Kent's internal audit trail, not to slow down field work. If you need to verify a source, contact Kent service with the page URL and the specific value in question.
+</Info>
+
+## Page anatomy
+
+Every page follows the same structure so you can find anything in seconds, even offline.
+
+<Accordion title="Standard page structure">
+  1. **One-line intro** — the goal of the page, stated immediately.
+  2. **Applicability badge** — which products this page covers.
+  3. **Safety callout** — a Warning block if the task carries personal or equipment risk.
+  4. **Before you start** — what to have ready before the first step.
+  5. **Numbered steps or checklist** — the actual procedure.
+  6. **Common mistakes** — the three or four errors that show up on real tickets.
+  7. **When to escalate** — the specific triggers that mean "call Kent".
+  8. **Related pages** — direct links to what you need next.
+</Accordion>
+
+## Monitoring
+
+All commissioning and troubleshooting procedures on this site use the **on-device display**. The datalogger stick is fitted physically during installation and is activated with Kent Central Command — full documentation to follow. No third-party app is ever part of a Kent procedure described here.
+
+<Note>
+If a commissioning step says "check the display", it means the screen on the front of the inverter — not a phone app, not a browser dashboard. Work from the device itself.
+</Note>
+
+## Related pages
+
+- [Public vs Partner Content](/start-here/public-vs-partner)
+- [Commissioning Checklists](/checklists)
+- [Who This Is For](/start-here/who-this-is-for)

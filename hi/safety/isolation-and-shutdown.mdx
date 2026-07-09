@@ -1,0 +1,77 @@
+---
+title: "Isolation और Shutdown"
+sidebarTitle: "Isolation Shutdown"
+description: "Kent सिस्टम को बंद — और फिर चालू — करने का इकलौता सुरक्षित क्रम। AC-first ON, battery-first OFF।"
+---
+
+दोनों Kent platforms **ON होते हैं grid-first** और **OFF होते हैं battery-first** — बिल्कुल उल्टा क्रम। यह क्रम एक बार सीख लें; हर Kent hybrid पर यही logic है।
+
+<Warning>
+**DANGER — stored energy.** आख़िरी switch खुलने के बाद भी inverter में residual voltage रहता है और उसे **discharge होने में 5 मिनट लगते हैं। कोई भी cover खोलने से पहले 5 मिनट रुकें।**
+</Warning>
+
+## शुरू करने से पहले
+
+- Customer को बताएँ कि backup power बंद होगी — printers, routers, medical devices।
+- Multimeter तैयार रखें, और (Kent G3 पर किसी भी PV काम के लिए) clamp ammeter भी।
+- हर isolator पहचान लें: grid breaker, backup breaker, inverter का DC switch, battery breaker, battery का switch/button।
+
+## Power OFF — पहले Battery
+
+<Steps>
+  <Step title="Battery रोकें">
+    **Kent M1:** battery button OFF, और GEN port पर लगा कोई भी generator source भी बंद करें।
+
+    **Kent G3:** battery breaker OFF।
+  </Step>
+  <Step title="AC Side खोलें">
+    Grid breaker OFF (और backup breaker लगा हो तो वह भी OFF)।
+  </Step>
+  <Step title="PV DC Side खोलें">
+    **Kent G3:** clamp ammeter से confirm करें कि string current **0.5 A से नीचे** है — ज़्यादा हो तो धूप कम होने का इंतज़ार करें — फिर DC switch OFF करें।
+
+    **Kent M1:** inverter का DC isolator OFF।
+  </Step>
+  <Step title="5 मिनट रुकें, फिर Dead Verify करें">
+    Label पर लिखे पूरे 5 मिनट रुकें, फिर conductors छूने या covers खोलने से पहले meter से verify करें कि कोई ख़तरनाक voltage नहीं बचा।
+  </Step>
+</Steps>
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-15]
+Kent M1 के लिए verify-dead voltage की exact सीमा confirm हो रही है। जब तक यहाँ publish न हो: पूरे 5 मिनट रुकें **और** किसी भी contact से पहले DC bus और terminals पर meter से verify करें — सिर्फ़ इंतज़ार पर कभी भरोसा न करें।
+</Warning>
+
+## Power ON — पहले AC
+
+<Steps>
+  <Step title="सबसे पहले Grid का AC Breaker ON करें">
+    Grid AC breaker पहले — battery अभी नहीं।
+  </Step>
+  <Step title="PV DC ON">
+    Inverter का PV DC switch ON।
+  </Step>
+  <Step title="Battery सबसे आख़िर में">
+    **Kent M1:** battery breaker ON → battery switch ON → battery button ON।
+
+    **Kent G3:** battery breaker ON (नए install पर पहली बार की HMI setup के बाद)।
+  </Step>
+  <Step title="Boot पर नज़र रखें">
+    साफ़ boot में कोई sequence fault नहीं दिखता। Kent G3 पर कोई भी alarm आए → power off करें और दोबारा start करने से पहले 5 मिनट रुकें — restart सिर्फ़ एक बार।
+  </Step>
+</Steps>
+
+<Note>
+पुराने notes और कुछ videos **battery-first power-on सिखाते हैं। Kent units के लिए वह क्रम ग़लत है** — दोनों official sequences AC-first हैं। अगर किसी site card की बात इस page से न मिले, तो card पुराना है; उसे report करें।
+</Note>
+
+## आम गलतियाँ
+
+- **String current 0.5 A से ऊपर होते हुए Kent G3 का DC switch खोलना** — arc बनता है।
+- **"बस अंदर एक झलक ही तो लेनी है" कहकर 5 मिनट का इंतज़ार छोड़ना।**
+- **AC side पर काम करते हुए battery ON छोड़ देना** — backup port live रहता है।
+
+## संबंधित पेज
+
+- [सुरक्षा सबसे पहले](/hi/safety/safety-first)
+- [Commissioning Checklists](/hi/checklists)

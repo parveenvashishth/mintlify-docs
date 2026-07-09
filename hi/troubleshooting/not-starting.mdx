@@ -1,0 +1,45 @@
+---
+title: "Inverter स्टार्ट नहीं हो रहा — Triage और Fault Codes"
+sidebarTitle: "Start नहीं"
+description: "Display बुझी या power-up पर fault — AC absent, ग़लत sequence, PV fault, battery dormant, AFCI, internal fault codes E600-E602, one-restart नियम।"
+---
+
+**लक्षण:** display बुझी रहती है, unit कभी operation तक नहीं पहुँचती, या power आते ही fault कर देती है।
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** हर restart official sequence से होता है, और cover खोलकर कोई भी काम [Isolation और Shutdown](/hi/safety/isolation-and-shutdown) से — 5 मिनट के discharge इंतज़ार समेत।
+</Warning>
+
+## सबसे पहले जाँचें
+
+1. **Power sequence सही थी क्या?** दोनों platforms **AC-first** ON होते हैं (grid breaker, फिर PV DC, फिर battery)। दूसरे brands की battery-first आदत यहीं boot अटकाती है।
+2. **Inverter के AC terminals पर grid सच में है?** Meter से नापें — upstream MCB, ढीली termination या मरा हुआ phase किसी menu के बनने से पहले ही boot मार देता है।
+3. **Display ठीक-ठीक क्या कह रही है?** कुछ भी छूने से पहले exact message/code नोट करें — वही नीचे की branch तय करता है।
+
+## कारण
+
+| कारण | कैसे confirm करें | Fix |
+|---|---|---|
+| Unit तक AC supply नहीं | Kent M1 **E100 (No AC Connection)** · Kent G3 **NO-Grid**; meter confirm करे | AC का रास्ता बहाल करें: upstream breaker, terminations, cable |
+| Power-up का क्रम ग़लत | Steps याद करें / तीनों switches की states | पूरा power OFF (पहले battery), फिर platform के commissioning page वाला official ON sequence |
+| PV string की समस्या boot को fault कर रही | Kent M1 **E300 (PV overvoltage)** / **E301 (string reverse)** / **E305 (PV isolation low)** · Kent G3 **OV-DC / PV ISO-PRO** class | Platform के PV page के हिसाब से string Voc + polarity जाँच; faulted string isolate करें; बरसाती सुबह का E305/ISO गीले connectors की तरफ़ इशारा है |
+| Battery ग़ायब, सोई हुई या undervoltage | Kent G3 **No-Battery / UN-Vbatt** · Kent M1 **E407 (undervoltage)**; pack की indication बुझी | Battery breaker/switch की states; [चार्ज / डिस्चार्ज नहीं हो रही](/hi/battery/not-charging-discharging) से wake करें; plug पर voltage verify करें |
+| Arc-detection self-test / AFCI event | Kent M1 **E303 (AFCI)** · Kent G3 **AFCI-Check / ARC-FAULT** | M1: E303 auto-recover होता है (5 failures/day auto-clear) — बार-बार आए तो AFCI CT का connection जाँचें; G3: एक restart, फिर escalate |
+| Boot पर internal fault | Kent M1 **E600–E602** · Kent G3 **INI-FAULT / DSP-B-FAULT** एक restart के बाद भी बना रहे | रुकें — यह Kent service का मामला है, site का fix नहीं |
+
+<Note>
+**One-restart का नियम।** Fault message पर: सही क्रम में power off, **5 मिनट रुकें, एक बार restart करें**। वही fault वापस आए तो सबूत इकट्ठे करें और escalate करें — बार-बार का power-cycling diagnostic trail मिटाता है और कुछ ठीक नहीं करता।
+</Note>
+
+## Escalate करें जब
+
+- कोई भी internal-fault code एक restart के बाद भी बचा रहे।
+- Terminals पर verified AC के बावजूद display बुझी रहे — covers न खोलें; वह service का इलाक़ा है।
+- Boot fault किसी physical नुकसान, पानी घुसने या जले की बू के बाद आए — packs शामिल हों तो [बैटरी सुरक्षा](/hi/battery/safety) के हिसाब से isolate करें और पीछे हटें।
+
+## संबंधित पेज
+
+- [Kent M1 Commissioning](/m1/commissioning)
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Isolation और Shutdown](/hi/safety/isolation-and-shutdown)
+- [Escalate कब करें](/hi/troubleshooting/when-to-escalate)

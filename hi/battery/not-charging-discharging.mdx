@@ -1,0 +1,63 @@
+---
+title: "Kent Battery चार्ज / डिस्चार्ज नहीं हो रही — वजहें"
+sidebarTitle: "चार्ज/डिस्चार्ज"
+description: "Kent battery के design से रुकने की जायज़ वजहें — pack current limits table, SOC thresholds, TOU windows, ECO function, dormant wake-up procedure।"
+---
+
+ज़्यादातर "battery काम नहीं कर रही" वाली calls असल में अपना design निभाता एक स्वस्थ सिस्टम होती हैं। पहले built-in वजहें सीखें; fault-finding के flows फिर सही जगह से शुरू होंगे।
+
+## Bank की अपनी current limits
+
+हर Kent battery model की एक पक्की charge/discharge ceiling है, और bank का total है **packs × pack limit**:
+
+| Battery model | Max charge | Max discharge |
+|---|---|---|
+| F1-5120 | 50 A | 60 A |
+| F1-11780 | 115 A | 138 A |
+| F1-16080 | 157 A | 188 A |
+
+[Minimum-pack matrix](/m1/battery-wiring#pairing-the-kent-lithium-battery) से छोटा bank पूरे सिस्टम को **BMS-limited current पर चलाता है — कोई fault नहीं दिखता, बस दोनों दिशाओं में कम power।** यह design है, defect नहीं; इलाज है pack की गिनती (या inverter की max currents को bank की असली capability पर set करना)।
+
+## वे thresholds जो जान-बूझकर charge या discharge रोकते हैं
+
+दोनों platforms ऐसे SOC thresholds रखते हैं जो battery को design से park करते हैं — values और नाम **platform items** हैं, कभी आर-पार नहीं जाते:
+
+- **Kent M1** — *Shutdown / Warn / Restart SOC* low-battery behaviour चलाते हैं; **grid से charging by default disabled है** और outage-first sites पर इसे जान-बूझकर enable करना पड़ता है (max grid-charge current के साथ)। Details: [Kent M1 Settings Reference](/m1/settings-reference)।
+- **Kent G3** — *Battery reserve* अपने set point (default 80%) से नीचे on-grid discharge रोकता है; *Overdischarge* और *Force-charge SOC* निचला सिरा बाँधते हैं; grid charging सिर्फ़ वहाँ होती है जहाँ *Allow grid charging* इजाज़त दे। Details: [Kent G3 Settings Reference](/g3/settings-reference)।
+- **TOU windows दोनों platforms पर घड़ी की मालिक हैं** — जिस battery से कहा गया है 22:00 तक idle रहो, वह रहेगी। Slot का logic और units platform के हिसाब से अलग हैं।
+
+<Note>
+**Kent G3 का ECO function:** PV 100 W से नीचे और SOC overdischarge point से नीचे हो, तो inverter standby की power जान-बूझकर **battery की जगह grid से** खींचता है — यह protective behaviour है, fault नहीं।
+</Note>
+
+## Dormant packs और wake-up
+
+बहुत गहरा discharge हुआ pack dormant state में चला जाता है और जगाए बिना जवाब नहीं देगा — **official तरीक़े से, jump-charge से कभी नहीं:**
+
+- **Kent G3:** **Battery Wakeup switch** (professional Function Settings) dormant battery को PV या grid से जगाता है और overdischarge point के ऊपर तक वापस charge करता है।
+- **Kent M1:** **Activate Bat** वह timed wake-up देता है जो idle सिस्टम पर deep discharge रोकता है।
+
+<Warning>
+**Kent validation pending — field में configure न करें।** [KNB-VAL-18] Kent G3 के manual में छपी wake-up voltage range platform की battery window से मेल नहीं खाती (documentation errata)। जब तक Kent confirmed range publish न करे: सिर्फ़ **Battery Wakeup switch** इस्तेमाल करें, manual के text से wake-up voltage values कभी न भरें, और voltage/time factory values पर छोड़ें।
+</Warning>
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-21] Kent battery की अपनी pack-side wake procedure confirm हो रही है। जब तक यहाँ publish न हो: dormant bank को **ऊपर बताए inverter के official function** से जगाएँ; pack फिर भी जवाब न दे, तो वह Kent battery-service का मामला है — pack को bench supply या किसी दूसरी battery से कभी jump-charge न करें।
+</Warning>
+
+## Temperature protection
+
+Pack की temperature window के बाहर charging और discharging रोक दी जाती हैं और temperature सामान्य होते ही अपने आप लौट आती हैं — Kent M1 पर LCD ये states साफ़ flag करता है (over-temperature और low-temperature protection codes)। समझदारी से site हुए सिस्टम पर टिके रहने वाले temperature blocks escalation हैं, settings की खोज नहीं।
+
+## आम गलतियाँ
+
+- Matrix दो packs कहे और एक-pack सिस्टम "full power" बेच देना — pairing matrix platform के battery-wiring pages पर है।
+- Backup-first घर पर M1 का grid-charge default (off) पर छोड़ना — पहली कटौती आते ही battery खाली मिलती है।
+- G3 के reserve behaviour को fault पढ़ना — on-grid discharge reserve पर design से रुकता है।
+- Packs को platform के official function की जगह जुगाड़ के chargers से जगाना।
+
+## संबंधित पेज
+
+- [Troubleshooting: बैटरी चार्ज नहीं हो रही](/hi/troubleshooting/battery-not-charging)
+- [Troubleshooting: बैटरी डिस्चार्ज नहीं हो रही](/hi/troubleshooting/battery-not-discharging)
+- [SOC Mismatch](/hi/battery/soc-mismatch)

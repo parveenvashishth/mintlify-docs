@@ -1,0 +1,62 @@
+---
+title: "गर्मी, धूप और वेंटिलेशन"
+sidebarTitle: "गर्मी Ventilation"
+description: "Kent M1 और Kent G3 के clearances, fan airflow direction, sun derating और वेंटिलेशन के नहीं — platform के हिसाब से numbers।"
+---
+
+Convection ही इन units को मिलने वाली इकलौती मुफ़्त cooling है। इन्हें manual की हवा दें, वरना ये आपका output ले लेंगी।
+
+## शुरू करने से पहले
+
+Confirm करें कि आप कौन-सा platform site कर रहे हैं — clearance के आँकड़े अलग हैं। किसी भी platform को कभी तंग, बिना ventilation वाली cabinet में बंद न करें।
+
+## Kent M1 Clearances
+
+| दिशा | Minimum |
+|---|---|
+| ऊपर | **≥ 300 mm** |
+| बाएँ | **≥ 300 mm** |
+| दाएँ | **≥ 300 mm** |
+| नीचे | **≥ 500 mm** |
+
+Kent M1 **natural convection** से ठंडा होता है (fanless, 35 dB से नीचे) — convection रुकी तो cooling रुकी।
+
+## Kent G3 Clearances
+
+| ज़रूरत | Minimum |
+|---|---|
+| आस-पास की चीज़ों से | **≥ 300 mm** |
+| Inverters के बीच | **≥ 700 mm** |
+| सामने खाली जगह | **≥ 500 mm** |
+| नीचे — फ़र्श/ज़मीन से ऊपर | **≥ 500 mm** |
+
+Kent G3 fan cooling इस्तेमाल करता है — **हवा LEFT से अंदर, RIGHT से बाहर** — कोई भी side कभी block न करें, और दो units को कभी exhaust-से-intake आमने-सामने न लगाएँ।
+
+<Warning>
+दो Kent G3 units के बीच सिर्फ़ **700 mm** है, objects के बीच का 300 mm नहीं। यह सबसे आम clearance miss है।
+</Warning>
+
+## धूप और Derating
+
+सीधी धूप दोनों platforms पर derating की condition है — output ठीक उन्हीं गर्म दोपहरों में गिरता है जब customer को उसकी ज़रूरत है। छाया performance का feature है, सजावट नहीं।
+
+Access की planning करते समय गर्म-सतह की याद: Kent G3 का heat-sink चलते हुए **75 °C** तक पहुँच सकता है।
+
+## Ventilation के "नहीं"
+
+- Unit के चारों ओर कोई sealed आला, meter cupboard या सजावटी box नहीं।
+- Clearance zone में समय के साथ बढ़ते पर्दे, बेलें या रखा सामान नहीं — commissioning पर खाली zone की photo लें और मालिक को बताएँ कि यह खाली ही रहेगा।
+
+<Tip>
+Commissioning पर clearance zone की photo लें और customer को दिखाएँ — "यह zone हमेशा खाली रहेगा।" भविष्य की service call बचती है।
+</Tip>
+
+## आम गलतियाँ
+
+- **Clearance दीवार के paint तक नापना**, उस shelf तक नहीं जो मालिक अगले महीने लगाएगा — मालिक को समझाएँ कि zone खाली रहेगा।
+- **दो Kent G3 units 300 mm पर लगाना** "क्योंकि objects का यही नियम है" — inverters के बीच **700 mm** है।
+
+## संबंधित पेज
+
+- [जगह का चुनाव](/hi/environment/choosing-the-location)
+- [Mounting और सर्विस एक्सेस](/hi/environment/mounting-and-service-access)

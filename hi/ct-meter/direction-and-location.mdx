@@ -1,0 +1,62 @@
+---
+title: "CT की दिशा और जगह — Arrow Grid की तरफ़, Main Incomer"
+sidebarTitle: "CT दिशा/जगह"
+description: "CT grid connection point (main incomer) पर live conductor पर — arrow grid की तरफ़ दोनों Kent platforms पर — live import test से हर installation prove करें।"
+---
+
+दो फ़ैसले — CT कहाँ बैठे और उसका arrow किस तरफ़ हो — इस पूरी site की बाकी हर चीज़ से ज़्यादा hybrid की गड़बड़ियाँ पैदा करते हैं। दोनों का एक-एक Kent जवाब है।
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Clamp करने से पहले AC conductor isolate करें।
+</Warning>
+
+## जगह: grid connection point
+
+CT **grid connection point (main incomer) पर live conductor** के गिर्द clamp होता है — वही एक जगह जहाँ उसे site का पूरा import और export दिखता है। किसी load branch या sub-circuit पर उसे सिर्फ़ एक टुकड़ा दिखता है, और उस पर बना हर control फ़ैसला ग़लत होता है।
+
+## दिशा: arrow grid की तरफ़ — Kent का universal नियम
+
+**दोनों** Kent platforms पर CT पर छपा arrow **grid की तरफ़** इशारा करता है। Kent G3 का source manual दाँव साफ़ बताता है: ग़लत दिशा में लगा हो तो hybrid ठीक से काम नहीं कर सकता।
+
+<Warning>
+**दूसरे brands या videos से याद किए arrow नियमों पर भरोसा न करें** — market में arrow की conventions अलग-अलग हैं, और "arrow to load" वाली सीखें भी घूम रही हैं। Kent सिस्टम पर नियम है arrow-to-grid, जो दोनों Kent source manuals में छपा है — और उसके बाद हमेशा नीचे वाला live test आता है।
+</Warning>
+
+## Live साबित करें — convention-proof test
+
+दिशाओं पर बहस हो सकती है; import पर नहीं। कमीशनिंग पर (और CT के किसी भी rework के बाद):
+
+<Steps>
+  <Step title="Import confirm करें">
+    Grid **ON**, PV **OFF** → display को **import** दिखाना चाहिए।
+  </Step>
+  <Step title="Load step करें">
+    कोई भारी load step करें → grid का आँकड़ा उसी के साथ, सही sign से बढ़े।
+  </Step>
+  <Step title="Kent G3 पर per-phase दोहराएँ">
+    हर phase के लिए steps 1-2 दोहराएँ। 📷
+  </Step>
+</Steps>
+
+पूरी procedure: [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)।
+
+## Software की direction settings — पहले physical
+
+दोनों platforms के menus में CT-orientation का item है। Kent का नियम: **पहले physical installation ठीक करें**; software setting सच बताती है, miswire की मरम्मत नहीं करती।
+
+- **Kent M1:** LCD Advanced में *Meter CT orientation (towards the grid)* है।
+- **Kent G3:** Quick Setting की CT direction — सही लगा हुआ = *Forward*; *Reversal* सिर्फ़ उस CT को सुधारने के लिए है जो physically उल्टा है और अभी re-clamp नहीं हो सकता।
+
+## आम गलतियाँ
+
+- CT sub-circuit पर "क्योंकि main तक पहुँचना मुश्किल था" — control logic अंधी हो जाती है।
+- Arrow किसी याद किए video से set, Kent के figure से नहीं — और फिर कभी live-test नहीं।
+- Reading "ठीक" करने के लिए *Reversal* चुनना, जबकि असली गड़बड़ जगह थी, दिशा नहीं।
+- तीन CTs दिशा में सही पर phases में अदले-बदले — वह failure mode [Meter और Phase मैचिंग](/hi/ct-meter/meter-phase-matching) पर है।
+
+## संबंधित पेज
+
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms)
+- [Kent M1 CT & Meter](/m1/ct-and-meter)
+- [Kent G3 CT & Meter](/g3/ct-and-meter)

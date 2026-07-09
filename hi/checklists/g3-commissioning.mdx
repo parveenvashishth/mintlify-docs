@@ -1,0 +1,74 @@
+---
+title: "Kent G3 Commissioning Checklist"
+sidebarTitle: "G3 Checklist"
+description: "Kent G3 Hybrid Inverter three-phase की commissioning additions — phase rotation, DC switch discipline, HMI Quick Setting और KNB-VAL-06।"
+---
+
+Kent G3 Hybrid Inverter (10 / 12 / 15 kW three-phase) की additions। पहले [Common Checklist](/hi/checklists/common-commissioning) चलाएँ; यह list Kent M1 पर कभी लागू नहीं होती।
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।**
+</Warning>
+
+## Platform Pre-Checks
+
+- [ ] **ऊँचाई** — site **4000 m** पर या उससे नीचे।
+  **Pass:** confirmed।
+
+- [ ] **Mounting angle** — vertical, **±5°** के भीतर; clearances G3 के figures के हिसाब से, जिसमें नीचे ज़मीन से **≥ 500 mm** और fan की sides (left in, right out) खाली।
+  **Pass:** नापा और photo ली। 📷
+
+- [ ] **Grounding** — external grounding conductor और heat-sink का ground terminal manual के figure के हिसाब से जुड़े।
+  **Pass:** दोनों जुड़े, photo ली। 📷
+
+- [ ] **Phase rotation** — grid terminals पर rotation meter; terminals utility के L1-L2-L3 से matched।
+  **Pass:** rotation सही, boot पर कोई phase alarm नहीं।
+
+## Power-Up और पहली Configuration (On-Device HMI)
+
+- [ ] **DC switch का अनुशासन** — DC switch सिर्फ़ तब चलाया जाता है जब string current **0.5 A** से नीचे हो (clamp-ammeter से जाँच)।
+  **Pass:** हर operation पर नियम का पालन।
+
+- [ ] **G3 sequence में power ON** — पहले grid AC ON; first-time setup पूरी करें; फिर PV DC switch और battery breaker ON। Power-off उल्टा है, पहले battery।
+  **Pass:** साफ़ boot।
+
+- [ ] **Advanced settings सिर्फ़ partner-gated password से** — रोज़ की commissioning standard HMI menus से होती है; professional menu सिर्फ़ authorized crews खोलती हैं (password partner-gated, कभी share नहीं)।
+  **Pass:** professional-menu में कोई unauthorized बदलाव नहीं।
+
+- [ ] **Quick Setting HMI के क्रम में पूरी** — **Time → Meter/CT → Grid code → Storage mode → Battery setting**।
+  **Pass:** हर step confirm और photo। 📷
+
+- [ ] **Battery model = असली Kent battery entry** — LV battery-brand protocol family चुनें (Kent F1 Kent comm cable से pair होती है); कुछ न चुनना या ग़लत model चुनना battery-name failure देता है।
+  **Pass:** model set, live SOC दिख रहा। 📷
+
+- [ ] **Grid code** — site के DISCOM के लिए Kent parameter sheet के हिसाब से set।
+  [KNB-VAL-01 — grid parameters कभी अंदाज़े से नहीं]
+
+## Three-Phase Behaviour
+
+- [ ] **Per-phase load test** — हर phase पर एक known load step करें; हर phase सही CT mapping के साथ अपना ही load feed करे।
+  **Pass:** per-phase readings सही।
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-06]
+Per-phase (unbalanced) output का shipped-firmware default और 150% unbalanced-load आँकड़ा bench पर confirm हो रहे हैं। जब तक यहाँ publish न हो: किसी एक phase पर per-phase rating के 100% से ज़्यादा का वादा न करें, और per-phase test के नतीजे record करें।
+</Warning>
+
+- [ ] **Backup transition** — असली essential loads के साथ grid breaker खोलें।
+  **Pass:** loads चलते रहते हैं; साफ़ वापसी।
+
+## Alarm Handling का नियम
+
+- [ ] Boot पर कोई alarm दिखे: power off, **5 मिनट रुकें**, एक बार restart; बना रहे तो रुकें और escalate करें — बार-बार cycle न करें।
+  **Pass:** नियम का पालन और code recorded। 📷
+
+## आम गलतियाँ
+
+- **"पिछली बार तो ठीक से click हुआ था" कहकर load के नीचे DC switch चलाना** — 0.5 A का नियम arc रोकने का नियम है।
+- **Installer login छोड़कर user session से configure करना।**
+- **Kent M1 की आदतें** (menu password, parallel DIP positions) इस platform पर ले आना।
+
+## संबंधित पेज
+
+- [Common Commissioning Checklist](/hi/checklists/common-commissioning)
+- [गर्मी, धूप और वेंटिलेशन](/hi/environment/heat-sun-and-ventilation)

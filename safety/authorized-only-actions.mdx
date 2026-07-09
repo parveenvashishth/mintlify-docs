@@ -1,0 +1,84 @@
+---
+title: "Authorized-Only Actions on Kent New Energy Systems"
+sidebarTitle: "Authorized Only"
+description: "Three tiers of gated actions on Kent systems — authorized installer, Kent service and utility only, and never by anyone — with reasons."
+---
+
+Some actions on a Kent system are gated. Not to slow you down — because each one, done wrong, creates a safety event, a compliance breach, or a warranty void that lands on the whole channel. Know the gates before you go on site.
+
+<Warning>
+**For trained/authorized installers only.** Attempting gated actions without authorization can end your partner accreditation and void the system warranty. "The customer asked me to" does not transfer liability.
+</Warning>
+
+## Gated: authorized installers with Kent training
+
+These actions require completing Kent partner training and holding a current authorization for the platform in question. Kent M1 and Kent G3 have separate authorization paths.
+
+<Accordion title="Advanced-menu access on either platform">
+  The parameter-lock and advanced-menu passwords are partner-gated and differ between Kent M1 and Kent G3. Using a Kent M1 password on a Kent G3 — or sharing either password with an unauthorized crew — is a common source of mis-configured systems. Public pages will never print these passwords.
+</Accordion>
+
+<Accordion title="Grid code selection during commissioning">
+  Grid code must be set exactly per the Kent parameter sheet for the site's DISCOM — not estimated, not copied from another site. Wrong grid code creates a compliance breach with the utility. [KNB-VAL-01]
+</Accordion>
+
+<Accordion title="First commissioning of Kent G3">
+  The very first commissioning login on a Kent G3 must use an **Installer** account. Using an end-user account for first commissioning corrupts the setup sequence. This is a one-time action that cannot be undone without a factory reset.
+</Accordion>
+
+<Accordion title="Battery protocol selection and BMS wiring">
+  Selecting the wrong battery protocol or wiring the BMS comms cable incorrectly prevents the inverter from communicating with the battery. The Kent F1 comm-cable rule — including the crossover requirement — is documented on the battery pages and is an authorized-installer step.
+</Accordion>
+
+## Gated: Kent service or utility consent only
+
+These actions require either a direct instruction from Kent service or documented consent from the local utility (DISCOM). You cannot authorize them yourself, regardless of your installer accreditation level.
+
+<Accordion title="Grid-protection trip points">
+  Over/under-voltage and frequency protection thresholds move only with utility consent and explicit Kent instruction. Adjusting them to silence nuisance trips is a compliance breach, not a fix. The right path is to escalate the trip pattern to Kent service and let them lead the utility conversation.
+</Accordion>
+
+<Accordion title="Opening any cover beyond the wiring compartment">
+  There are no user-serviceable parts inside a Kent hybrid inverter beyond the accessible wiring terminals. Internal repairs are factory or Kent service territory — opening a cover beyond the wiring compartment requires Kent service authorization.
+</Accordion>
+
+<Accordion title="Firmware changes">
+  No field firmware flashing. If a Kent-shipped unit boots with an unexpected screen, menu, or language, photograph it and report it to Kent. Do not download or apply firmware from any external source. [KNB-VAL-12]
+</Accordion>
+
+<Accordion title="Battery pack internals">
+  Cells, BMS boards, fuses, and internal wiring inside the Kent F1 battery pack are factory and service territory. A battery fault that points to internal components is an escalation, not a field repair.
+</Accordion>
+
+## Never, by anyone
+
+These actions are prohibited for every person in the chain — no exception, no escalation path that approves them.
+
+<CardGroup cols={3}>
+  <Card title="Bypassing protection" icon="circle-xmark">
+    Never bypass interlocks, RCDs, or SPDs to "get it running today". A system running without protection is a liability event waiting to happen.
+  </Card>
+  <Card title="Improvised N-E bonds" icon="circle-xmark">
+    External neutral-earth bonds added at the backup distribution board are prohibited. [KNB-VAL-04]. See [Electrical Basics](/safety/electrical-basics) for the approved interim rule.
+  </Card>
+  <Card title="Cross-brand settings" icon="circle-xmark">
+    Never apply settings from videos, forums, or documents for other brands or models to a Kent unit. Wrong parameters are invisible until a protection event, at which point the paperwork trail makes the cause obvious.
+  </Card>
+</CardGroup>
+
+## Common mistakes
+
+<Accordion title="'The customer pushed me'">
+  Customer pressure is real and uncomfortable to push back on. It does not transfer liability. The warranty void, the compliance breach, and the accreditation consequence belong to the installer who made the change — not the customer who asked for it.
+</Accordion>
+
+<Accordion title="Sharing an unlock password with a subcontractor">
+  Every parameter unlock on a Kent system is attributable. Sharing a password so a subcontractor crew can "save a call" is how wrong grid-code settings and unauthorized firmware end up on customer sites. Auditable means the trail leads to the person who shared the password.
+</Accordion>
+
+## Related pages
+
+- [Public vs Partner Content](/start-here/public-vs-partner)
+- [Service Technician Path](/start-here/service-tech-path)
+- [Safety First](/safety/safety-first)
+- [Electrical Basics for Hybrids](/safety/electrical-basics)

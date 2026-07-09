@@ -1,0 +1,124 @@
+---
+title: "Essential Loads: Sorting Circuits for Backup Power"
+sidebarTitle: "Essential Loads"
+description: "Sort every circuit into backup or grid-only, run the simultaneous-draw arithmetic, wire the essential panel cleanly, and prove it with a black-start test."
+---
+
+Backup quality is decided in the distribution board, not the inverter. What you wire onto the essential panel is what the customer lives with at 9 pm in an outage. Get the sorting right here, label it clearly, and the system delivers what you promised.
+
+<Warning>
+This is trained/authorized installer work. Splitting circuits is live DB work — isolate per the [Isolation & Shutdown](/safety/isolation-and-shutdown) procedure before touching any panel.
+</Warning>
+
+## The sorting rule
+
+Use this rule on every site: if it is essential for a comfortable evening during a power cut, it belongs on backup. If it draws too much or starts with a surge the backup port cannot handle, it stays grid-only.
+
+### On the essential (backup) panel
+
+| Load type | Notes |
+|---|---|
+| Lights (LED) | Low draw, high value |
+| Ceiling fans | Low draw |
+| Router and networking | Essential for work-from-home |
+| TV and entertainment | Reasonable draw |
+| Phone and laptop charging | Low draw |
+| Alarm and CCTV | Security — always include |
+| One refrigerator | Size to rated power only on Kent M1; include where the platform's motor-start capability covers it (see Note below) |
+
+### Grid-only, always
+
+| Load type | Reason |
+|---|---|
+| Air conditioners | Compressor surge and running draw exceed backup port ratings |
+| Geysers and water heaters | Resistive load — very high draw |
+| Ovens and induction hobs | High resistive draw |
+| Washing machines and dryers | Motor surge plus high running draw |
+| Large pumps | Surge current often exceeds backup ceiling |
+| EV charging | Sustained high current |
+| Welding equipment | Surge and arc current — never on backup |
+
+<Note>
+On the Kent M1, do not add a refrigerator to the essential panel unless the refrigerator's rated running current fits comfortably within the model's backup current limit (15 A / 25 A / 30 A) with other essentials running simultaneously. The M1 manual publishes no motor-start surge figure. [KNB-VAL-02]
+</Note>
+
+## The arithmetic
+
+Add up the realistic simultaneous draw of the essential circuits in watts. Compare it to the platform's backup rating from [Backup Can & Can't](/handover/backup-can-and-cant). Leave headroom — you are designing for a real evening, not nameplate theory.
+
+**Example — Kent M1 5 kW (5 500 VA / 25 A):**
+
+| Circuit | Estimated draw |
+|---|---|
+| 10 × LED lights | 100 W |
+| 3 × ceiling fans | 200 W |
+| Router | 30 W |
+| TV | 150 W |
+| Phone charging × 4 | 80 W |
+| Alarm + CCTV | 60 W |
+| Refrigerator (running) | 150 W |
+| **Total** | **770 W** |
+
+770 W is well within the 5 500 VA backup ceiling and leaves ample headroom. If the customer wants to add a second fridge or a washing machine, the answer is no — that goes grid-only.
+
+## Wiring discipline
+
+<Steps>
+  <Step title="Feed from the backup port's own protected branch">
+    The essential panel feeds only from the inverter's backup port output. Grid and backup circuits never share downstream wiring. Follow the platform AC wiring page: [Kent M1 AC Wiring](/m1/ac-wiring) or [Kent G3 AC Wiring](/g3/ac-wiring).
+  </Step>
+  <Step title="Label everything">
+    Label the panel ("BACKUP — ESSENTIAL LOADS"), each way in the board, and stick the DO/DON'T card on the door. The next electrician must understand the split in ten seconds without asking anyone. Photograph the labelled panel.
+  </Step>
+  <Step title="Spread essentials across phases on Kent G3">
+    On three-phase sites, distribute the essential circuits across all three phases. Stacking all essentials on one phase hits the per-phase ceiling first — at most 50 % of the total rating per phase with unbalanced output enabled.
+  </Step>
+</Steps>
+
+<Tip>
+On the Kent G3, with unbalanced output enabled, each phase can carry at most 50 % of the total rated output. A 10 kW G3 gives at most 5 kW per phase. Spread the load.
+</Tip>
+
+## Prove it, then hand it over
+
+<Steps>
+  <Step title="Run the black-start test">
+    Open the grid breaker. Confirm that the essential panel rides through — lights on, router up, TV running. Confirm that grid-only loads stay dead. Close the grid breaker and confirm clean return.
+  </Step>
+  <Step title="Photograph the panel">
+    Photograph the labelled essential panel, the DB split, and the test in progress. This photo belongs in the job record and on the handover form.
+  </Step>
+  <Step title="Walk the customer through the split">
+    Point out each circuit on the essential panel. The customer's mental map of "which switches are backup" is their emergency knowledge — they need it.
+  </Step>
+</Steps>
+
+## Common mistakes
+
+<CardGroup cols={2}>
+  <Card title="Whole house on backup 'for now'">
+    The first real outage produces an overload trip. There is no "for now" — the split must be right before handover.
+  </Card>
+  <Card title="AC on essentials because the customer insisted">
+    Put the refusal in writing, or escalate. Do not let a customer override a safety and capacity decision at handover.
+  </Card>
+  <Card title="Unlabelled split">
+    The next AC installer taps the backup panel for a new 2-ton unit. Clear labelling is the only defence.
+  </Card>
+  <Card title="All essentials on one G3 phase">
+    On a three-phase G3, piling all essentials onto one phase delivers half the promised capacity before the phase ceiling is hit.
+  </Card>
+</CardGroup>
+
+## When to escalate
+
+<Note>
+**Escalate to Kent New Energy service only** — through your registered Kent partner channel or the Kent service desk details on your work order. Do not contact any third-party or component-manufacturer support line for a Kent-branded system: tickets outside the Kent channel are not tracked, not covered, and can void warranty handling.
+</Note>
+
+## Related pages
+
+- [Backup Can & Can't](/handover/backup-can-and-cant)
+- [Troubleshooting: Backup Not Working](/troubleshooting/backup-not-working)
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent G3 AC Wiring](/g3/ac-wiring)

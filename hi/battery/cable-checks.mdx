@@ -1,0 +1,70 @@
+---
+title: "Kent Battery Comm केबल की जाँच — Pin 4-5 Crossover"
+sidebarTitle: "Cable Checks"
+description: "Straight RJ45 इस pairing पर communicate नहीं करेगा — pins 4-5 crossover नियम, pin card table, power-up से पहले तीन जाँचें, field re-termination fallback।"
+---
+
+एक cable तय करती है कि Kent की lithium installation communicate करेगी भी या नहीं। यह page उसी cable का pin card है, और वे जाँचें जो उसे साबित करती हैं।
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Comm-cable का काम live battery terminals के बगल में होता है — [बैटरी सुरक्षा](/hi/battery/safety) के नियम पूरे काम में लागू हैं।
+</Warning>
+
+<Warning>
+**Straight RJ45 patch lead इस pairing पर कभी communicate नहीं करती।** Kent battery pin 4 पर CAN-L और pin 5 पर CAN-H रखती है; दोनों Kent inverters ठीक उल्टा उम्मीद करते हैं। सिर्फ़ **labelled Kent battery comm cable** (pins 4 और 5 swapped) इस्तेमाल करें। Straight cable का लक्षण: पहली power-up पर battery comm fault, हर बार।
+</Warning>
+
+## Pin card
+
+| RJ45 pin | Kent battery का सिरा | Inverter BMS का सिरा (दोनों platforms) |
+|---|---|---|
+| **4** | CAN-L | CAN-H |
+| **5** | CAN-H | CAN-L |
+
+सही cable है — **बाकी सारे pins पर straight, सिर्फ़ 4 और 5 swap** — यही labelled Kent cable है। हर bank पर ऐसी एक cable: वह **master pack के CAN port** से inverter के BMS port तक जाती है।
+
+## Power-up से पहले: cable की तीन जाँचें
+
+<Steps>
+  <Step title="Label की जाँच">
+    इस्तेमाल हो रही cable पर Kent का crossover label है। Battery comm path में कहीं भी generic LAN patch lead = automatic fail। 📷
+  </Step>
+  <Step title="Continuity की जाँच">
+    ऊपर के pin card के मुक़ाबले cable को meter करें: pin 4 से pin 5, pin 5 से pin 4, बाकी सारे used pins straight। यह off-line करें, दोनों connectors हाथ में।
+  </Step>
+  <Step title="Seating की जाँच">
+    RJ45 master pack और inverter के BMS port पर click करके पूरे बैठें; run strain-relieved हो और DC power cables के pinch points से दूर।
+  </Step>
+</Steps>
+
+## Field fallback — एक सिरे की re-termination
+
+Site पर labelled cable नहीं है? दोनों source manuals pin-sequence mismatch के लिए एक ही authorised fallback देते हैं: **एक सिरे का RJ45 काटें और pins 4 और 5 swap करके re-crimp करें**, फिर continuity की जाँच दोबारा चलाएँ और cable को साफ़-साफ़ crossover mark करें।
+
+<Warning>
+**Comm fault कभी menus में "ठीक" न करें।** कोई battery-model selection, protocol entry या setting ग़लत cable की भरपाई नहीं करती। Cable पहले, settings बाद में — इसी क्रम में, हमेशा।
+</Warning>
+
+## Multi-pack banks
+
+- Packs battery guide के हिसाब से **DIP/address-based parallel comms** से आपस में जुड़ते हैं; power-up से पहले हर pack का address set करें और address map कमीशनिंग sheet पर record करें।
+- Inverter से सिर्फ़ **master pack** जुड़ता है — bank में जितने भी packs हों, crossover cable एक ही।
+- एक bank में ज़्यादा से ज़्यादा **16 packs**।
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-05] F1 cable-kit में क्या-क्या आता है confirm हो रहा है। Pairing, minimum-pack matrix और 4-5 crossover का नियम **confirmed** हैं। जब तक यहाँ publish न हो: सिर्फ़ labelled Kent battery comm cable इस्तेमाल करें, और किसी भी re-terminate की गई cable को ऊपर के pin card से verify करें।
+</Warning>
+
+## आम गलतियाँ
+
+- Straight LAN patch lead "क्योंकि fit हो गई" — इस pairing पर comm failure पक्का।
+- **दोनों** सिरों की re-termination — swap सिर्फ़ एक सिरे पर होता है; दो swaps उसे फिर straight बना देते हैं।
+- Crossover cable packs के बीच लगा देना, pack-से-inverter की जगह — inter-pack link battery guide से चलता है, इस card से नहीं।
+- Field में बनी crossover पर label नहीं — अगला technician उसे "ठीक" करके straight कर देगा।
+
+## संबंधित पेज
+
+- [BMS Comms की बेसिक्स](/hi/battery/bms-comms-basics)
+- [Troubleshooting: Comm Fault](/hi/troubleshooting/comm-fault)
+- [Kent M1 Battery Wiring](/m1/battery-wiring)
+- [Kent G3 Battery Wiring](/g3/battery-wiring)
